@@ -89,7 +89,7 @@ func NewRunner(log logutils.Log, cfg *config.Config, goenv *goutil.Env,
 			processors.NewFilenameUnadjuster(lintCtx.Packages, log.Child(logutils.DebugKeyFilenameUnadjuster)),
 
 			// Must be after FilenameUnadjuster.
-			processors.NewInvalidIssue(log.Child(logutils.DebugKeyInvalidIssue)),
+			processors.NewInvalidIssue(log.Child(logutils.DebugKeyInvalidIssue), lintCtx.OriginalPackages),
 
 			// Must be after PathAbsoluter, Cgo, FilenameUnadjuster InvalidIssue.
 			pathRelativity,
